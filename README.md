@@ -1,104 +1,286 @@
+<div align="center">
+
 # 애낌 (AEKKIM)
 
-<p align="center">
-  <img src="FE/app/src/main/assets/sherlock_hamzzi.png" width="160" alt="애낌 마스코트 셜록 햄찌" />
-</p>
+<img src="FE/app/src/main/assets/sherlock_hamzzi.png" width="200" alt="애낌 마스코트 셜록 햄찌" />
 
-결제 내역에서 정기 결제 후보를 찾고, 사용자가 직접 확인·제외·연결해 구독을 정리하도록 돕는 Android 서비스입니다.
+**결제 내역과 사용 이력을 바탕으로 구독을 정리하고,**  
+**추천 혜택과 체크인 알림으로 불필요한 지출을 줄이도록 돕는 구독 관리 서비스**
 
-## 먼저 볼 자료
+<br/>
 
-- [개인 기여와 근거](docs/2026-09-14_이재호_기여와_근거.md): 이재호가 맡은 문서·Android 작업과 팀 작업의 경계를 정리했습니다.
-- [요구사항정의서 v2.6](docs/2026-03-21_요구사항정의서_v2_AEKKIM.md): 2026-03-29 구현 기준의 포함·제외 범위와 기능 상태를 확인할 수 있습니다.
-- [화면명세서 v2.6](docs/2026-03-21_화면명세서_v2_AEKKIM.md): 후보 확인, 대시보드, 수동 매핑을 포함한 화면 흐름을 확인할 수 있습니다.
-- [시연 시나리오](exec/4_시연시나리오.md): 발표 당시 확인하려던 사용자 흐름을 볼 수 있습니다.
-- [PM 포트폴리오 사례](https://ficstory.dev/pm/aekkim/): 문제와 역할을 읽기 쉽게 정리한 사례 페이지입니다.
+ **SSAFY 14기 부울경 특화프로젝트 우수 프로젝트 선정**
 
-## 한눈에 보기
+<br/>
 
-- **사용자 문제:** 결제 내역만으로는 어떤 항목이 실제 구독인지, 계속 유지할지 판단하기 어렵습니다.
-- **핵심 흐름:** 결제 분석 → 후보 확인·제외 → 구독 목록 확인 → 미확인 결제 수동 연결
-- **프로젝트 기록:** 2026.02–03, 5인 팀 프로젝트. 원본 저장소에서 확인한 개발 기록은 2026.02.23–03.29입니다.
-- **공개본 상태:** 명세 기준일은 2026-03-29이며, 공개 저장소는 2026-05-28에 한 번에 옮긴 스냅샷입니다. 원본 개발 이력 전체는 포함하지 않습니다.
-- **팀 결과:** 기존 공개 README에 `SSAFY 14기 부울경 특화프로젝트 우수 프로젝트 선정`으로 기록되어 있습니다. 별도 공식 증빙은 이번 조사에서 확인하지 못했습니다.
+![Java](https://img.shields.io/badge/Java_17-437291?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-D82C20?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-> 앱은 절감 가능 금액과 정리 행동을 안내하도록 설계했습니다. 실제 절감액·운영 성과 측정 자료와 현재 운영 여부는 이번 조사에서 확인하지 못했습니다.
+</div>
 
-## 문제와 핵심 사용자 흐름
+---
 
-결제 항목 이름만으로 정기 구독 여부를 확정하기 어려우면 자동 분석 결과도 그대로 저장할 수 없습니다. 애낌은 분석 결과를 사용자의 확인 단계와 연결했습니다.
+## | 서비스 소개
 
-1. 사용자가 로그인과 약관·Usage Stats 권한 설정을 마칩니다.
-2. 결제 내역과 앱 사용 이력을 바탕으로 정기 결제 후보를 만듭니다.
-3. 후보 확인 화면에서 실제 구독이 아닌 항목을 제외하고 남은 후보를 확인합니다.
-4. 대시보드에서 구독 목록과 확인이 더 필요한 결제 건을 구분합니다.
-5. 미확인 결제는 수동 매핑 화면에서 서비스를 선택해 연결하거나 후보에서 제거합니다.
+구독 서비스는 한 번 가입하면 해지 시점을 놓치기 쉽고, 실제 사용량과 무관하게 결제가 이어지는 경우가 많습니다.
 
-<p align="center">
-  <img src="docs/images/mvp/mvp-analysis.jpg" width="320" alt="결제 기록과 최근 사용 정보를 분석하는 애낌 화면 이미지" />
-</p>
+애낌은 결제 내역과 앱 사용 이력을 함께 활용해 현재 구독 상태를 정리하고, 추천 혜택과 체크인 알림을 통해 실제 절감 행동까지 이어지도록 설계한 Android 기반 서비스입니다.
 
-<p align="center"><sub>공개 저장소에 포함된 분석 화면 이미지입니다. 표시 금액은 화면 예시이며 측정 성과가 아닙니다.</sub></p>
+---
 
-## 주요 판단과 범위
+## | 기술 스택
 
-| 판단 | 반영 내용 | 확인 자료 |
-| --- | --- | --- |
-| 자동 분석 결과를 바로 확정하지 않음 | 후보 확인과 제외 단계를 둬 사용자가 실제 구독 여부를 검토합니다. | [화면명세서의 SCR-002-2](docs/2026-03-21_화면명세서_v2_AEKKIM.md#scr-002-2-구독-확인) |
-| 확신하기 어려운 결제를 별도 처리 | 대시보드와 수동 매핑 화면을 분리해 남은 결제를 다시 연결합니다. | [요구사항 FR-05](docs/2026-03-21_요구사항정의서_v2_AEKKIM.md#fr-05-수동-구독-추가-수동-매핑-및-편집) |
-| 구현되지 않은 진입 경로는 완료로 묶지 않음 | Naver 로그인은 안내만 제공하고, 고도화된 인사이트는 범위 밖으로 표시했습니다. | [요구사항 3.2](docs/2026-03-21_요구사항정의서_v2_AEKKIM.md#32-제외-또는-부분-지원-범위) |
-| 절감 안내와 실제 절감 성과를 구분 | 앱 화면은 예상·가능 금액을 제공하지만 실제 절감액은 성과로 주장하지 않습니다. | [요구사항 FR-09](docs/2026-03-21_요구사항정의서_v2_AEKKIM.md#fr-09-체크인-및-후속-행동-유도) |
+<table>
+  <tr>
+    <th align="center">Category</th>
+    <th align="center">Stack</th>
+  </tr>
+  <tr>
+    <td align="center"><strong>Backend</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/Java_17-437291?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17" />
+      <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+      <img src="https://img.shields.io/badge/Spring_Security-3A8D3A?style=for-the-badge&logo=springsecurity&logoColor=white" alt="Spring Security" />
+      <img src="https://img.shields.io/badge/JPA-59666C?style=for-the-badge" alt="JPA" />
+      <img src="https://img.shields.io/badge/Spring_Batch-4CAF50?style=for-the-badge" alt="Spring Batch" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Frontend</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+      <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+      <img src="https://img.shields.io/badge/Hilt-1E88E5?style=for-the-badge" alt="Hilt" />
+      <img src="https://img.shields.io/badge/Retrofit-3A3A3A?style=for-the-badge" alt="Retrofit" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>AI / Data</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+      <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+      <img src="https://img.shields.io/badge/APScheduler-5C6BC0?style=for-the-badge" alt="APScheduler" />
+      <img src="https://img.shields.io/badge/fastText-1E88E5?style=for-the-badge" alt="fastText" />
+      <img src="https://img.shields.io/badge/XGBoost-E53935?style=for-the-badge" alt="XGBoost" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Database / Cache</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+      <img src="https://img.shields.io/badge/Redis-D82C20?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Notification</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/FCM-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase Cloud Messaging" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Infra</strong></td>
+    <td align="center">
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+      <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx" />
+      <img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white" alt="Jenkins" />
+      <img src="https://img.shields.io/badge/EC2-FF9900?style=for-the-badge&logo=amazonec2&logoColor=white" alt="EC2" />
+    </td>
+  </tr>
+</table>
 
-## 역할과 협업
+<br/>
 
-애낌은 5인 팀 프로젝트입니다. 이재호는 팀장과 Frontend 역할로 요구사항·화면명세 현행화, 구독 후보 확인·제외, 중복 후보와 남은 결제 건수 처리를 맡았습니다. 구독 생성 요청·실패 처리, 최종 화면 완성과 QA에는 다른 팀원의 작업이 함께 포함됩니다. AI 후보 추출, Backend, 인프라, 추천 데이터 작업도 각 담당자가 나누어 수행했습니다.
+---
 
-| 팀원 | 공개 README 기준 담당 영역 |
-| --- | --- |
-| 이재호 | 팀장, Frontend |
-| 김응서 | Backend, Infra |
-| 김지윤 | Frontend, 디자인, 발표 |
-| 박규빈 | Backend, Infra |
-| 백수연 | AI |
+## | 팀원 소개
 
-[개인 기여와 근거 문서](docs/2026-09-14_이재호_기여와_근거.md)에서 개인 작업, 팀 작업, 공개 저장소에서 확인 가능한 범위를 분리해 볼 수 있습니다.
+<table>
+  <tr>
+    <td align="center">
+      <b>이재호</b><br/>
+      <sub>팀장</sub><br/><br/>
+      <img src="https://img.shields.io/badge/총괄-555555?style=flat-square" />
+      <img src="https://img.shields.io/badge/FrontEnd-4285F4?style=flat-square" />
+    </td>
+    <td align="center">
+      <b>김응서</b><br/>
+      <sub>팀원</sub><br/><br/>
+      <img src="https://img.shields.io/badge/Backend-6DB33F?style=flat-square" />
+      <img src="https://img.shields.io/badge/Infra-FF9900?style=flat-square" />
+    </td>
+    <td align="center">
+      <b>김지윤</b><br/>
+      <sub>팀원</sub><br/><br/>
+      <img src="https://img.shields.io/badge/FrontEnd-4285F4?style=flat-square" />
+      <img src="https://img.shields.io/badge/디자인-E91E63?style=flat-square" />
+      <img src="https://img.shields.io/badge/발표-9C27B0?style=flat-square" />
+    </td>
+    <td align="center">
+      <b>박규빈</b><br/>
+      <sub>팀원</sub><br/><br/>
+      <img src="https://img.shields.io/badge/Backend-6DB33F?style=flat-square" />
+      <img src="https://img.shields.io/badge/Infra-FF9900?style=flat-square" />
+    </td>
+    <td align="center">
+      <b>백수연</b><br/>
+      <sub>팀원</sub><br/><br/>
+      <img src="https://img.shields.io/badge/AI-3776AB?style=flat-square" />
+    </td>
+  </tr>
+</table>
 
-## 결과와 확인 범위
+---
 
-- 구독 후보 확인·제외, 대시보드, 수동 매핑으로 이어지는 Android 화면과 상태 처리가 구현되어 있습니다.
-- 요구사항정의서와 화면명세서는 2026-03-29 구현 기준으로 v2.6까지 갱신되어 있습니다.
-- 공개 저장소는 원본 GitLab의 커밋 이력을 보존하지 않은 단일 스냅샷입니다. 개인 기여는 공개 파일과 제한사항을 함께 제시합니다.
-- 원본 개발 저장소에서 QA 관련 작업 이력은 확인했지만 공개본에는 해당 QA 원문이 없습니다. 이번 문서 정리에서는 앱을 다시 빌드하거나 실기기에서 재현하지 않았습니다.
+## | 시스템 아키텍처
 
-## 기술 구성과 구조
+<div align="center">
+  <img src="docs/2026-03-30_%EC%9D%B8%ED%94%84%EB%9D%BC_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.png" alt="애낌 인프라 아키텍처" width="90%" />
+</div>
 
-| 영역 | 주요 기술 |
-| --- | --- |
-| Android | Kotlin, Jetpack Compose, Hilt, Retrofit |
-| Backend | Java 17, Spring Boot, Spring Security, JPA, Spring Batch |
-| AI / Data | Python, Playwright, fastText, XGBoost |
-| Data / Infra | MySQL, Redis, Docker, Nginx, Jenkins, EC2 |
+<br/>
 
-![애낌 시스템 아키텍처](docs/2026-03-30_%EC%9D%B8%ED%94%84%EB%9D%BC_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.png)
+| 구성 요소 | 설명 |
+|-----------|------|
+| **Android App** | 온디바이스 AI와 함께 백엔드 API를 호출해 구독 분석 · 추천 · 체크인 흐름을 처리 |
+| **Backend** | Nginx 리버스 프록시 뒤에서 dev / prod 환경 분리 운영, MySQL(영속) + Redis(캐시) |
+| **AI / Data** | Python 스크래퍼로 OTT · 프로모션 · 카드 혜택 수집, Spring Batch로 알림 자동화 |
+| **외부 연동** | Google OAuth · FCM · OpenAI |
+| **배포** | `GitLab` → `Jenkins` → `Docker Hub` → `EC2` |
+
+---
+
+## | MVP 기능
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-analysis.jpg" width="220" alt="구독 분석 화면" /><br /><br />
+      <strong> 구독 분석</strong><br />
+      <sub>결제 기록과 최근 사용 흐름을 바탕으로 정기 결제 후보와 절감 가능 금액을 확인합니다.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-dashboard.jpg" width="220" alt="구독 대시보드 화면" /><br /><br />
+      <strong> 구독 통합 관리</strong><br />
+      <sub>현재 구독 중인 서비스와 결제일, 금액을 한곳에서 조회하고 직접 관리할 수 있습니다.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-insight.jpg" width="220" alt="인사이트 화면" /><br /><br />
+      <strong> 사용 인사이트</strong><br />
+      <sub>최근 사용 순위와 사용 시간, 비용 대비 사용량을 기반으로 구독 상태를 다시 점검할 수 있습니다.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-promotion-list.jpg" width="220" alt="프로모션 추천 목록 화면" /><br /><br />
+      <strong> 추천 혜택 탐색</strong><br />
+      <sub>카테고리와 추천 유형별로 번들, 프로모션, 카드 혜택을 나눠 확인할 수 있습니다.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-promotion-detail.jpg" width="220" alt="프로모션 상세 화면" /><br /><br />
+      <strong> 혜택 상세 확인</strong><br />
+      <sub>월 절감 금액과 연간 절감 효과를 비교해 실제로 적용할 혜택을 판단할 수 있습니다.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/mvp/mvp-checkin.jpg" width="220" alt="체크인 화면" /><br /><br />
+      <strong> 체크인 유도</strong><br />
+      <sub>결제일 전 사용 여부를 다시 확인해 저사용 구독을 정리하도록 돕습니다.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## | 저장소 구조
 
 ```text
 .
-├── FE/       # Android 앱과 FE 문서
-├── BE/       # Spring Boot API와 도메인 문서
-├── AI/       # 후보 분석·추천 데이터 파이프라인
-├── INFRA/    # 배포·운영 설정
-├── docs/     # 요구사항, 화면명세, API 문서
-└── exec/     # 포팅 매뉴얼과 시연 시나리오
+├── FE/                         # Android 앱
+│   ├── app/                    # 앱 코드 및 리소스
+│   ├── docs/                   # FE 운영 / 유지보수 문서
+│   └── Mock-up/                # 화면 시안 및 목업
+├── BE/                         # Spring Boot 백엔드
+│   ├── src/main/java/          # 도메인별 API, 서비스, 공통 설정
+│   ├── src/main/resources/     # application.yml, 정적 리소스
+│   └── docs/                   # BE 관련 문서
+├── AI/                         # 데이터 수집 및 생성 스크립트
+│   ├── scraper/                # OTT / 프로모션 / 카드 혜택 수집
+│   ├── data_generator/         # 샘플 데이터 생성
+│   └── docs/                   # AI 관련 문서
+├── INFRA/                      # 배포 및 운영 설정
+│   ├── nginx/                  # Nginx 설정
+│   └── docker-compose.*.yml    # dev / prod 실행 구성
+├── docs/                       # 요구사항, 화면명세, API 문서
+│   └── api/                    # 도메인별 API 명세
+├── docker-compose.yml          # 루트 로컬 백엔드 스택
+├── Jenkinsfile                 # CI/CD 파이프라인
+└── .env.example                # 환경 변수 템플릿
 ```
 
-## 문서와 실행 안내
+---
 
-| 확인 목적 | 문서 |
-| --- | --- |
-| Android 구성·실행 | [FE/README.md](FE/README.md) |
-| Backend 구성·실행 | [BE/README.md](BE/README.md) |
-| AI 파이프라인 | [AI/README.md](AI/README.md) |
-| 전체 서비스 구조 | [docs/서비스_전체_구조.md](docs/서비스_전체_구조.md) |
-| API 명세 | [docs/api](docs/api) |
-| 포팅 | [exec/1_포팅매뉴얼.md](exec/1_포팅매뉴얼.md) |
-| 변경 맥락 | [docs/2026-03-24_주요_변경사항.md](docs/2026-03-24_주요_변경사항.md) |
+## | 문서 바로가기
+
+### Overview
+
+<table>
+  <tr>
+    <th align="left" bgcolor="#f0f0f0">문서</th>
+    <th align="left" bgcolor="#f0f0f0">경로</th>
+  </tr>
+  <tr bgcolor="#f8f8f8">
+    <td>Frontend README</td>
+    <td><a href="FE/README.md">FE/README.md</a></td>
+  </tr>
+  <tr>
+    <td>Backend README</td>
+    <td><a href="BE/README.md">BE/README.md</a></td>
+  </tr>
+  <tr bgcolor="#f8f8f8">
+    <td>AI README</td>
+    <td><a href="AI/README.md">AI/README.md</a></td>
+  </tr>
+  <tr>
+    <td>API 문서</td>
+    <td><a href="docs/api">docs/api</a></td>
+  </tr>
+</table>
+
+### Service
+
+| 문서 | 경로 |
+|------|------|
+| 요구사항 정의서 | [docs/2026-03-21_요구사항정의서_v2_AEKKIM.md](docs/2026-03-21_요구사항정의서_v2_AEKKIM.md) |
+| 화면 명세서 | [docs/2026-03-21_화면명세서_v2_AEKKIM.md](docs/2026-03-21_화면명세서_v2_AEKKIM.md) |
+
+### Data & History
+
+| 문서 | 경로 |
+|------|------|
+| DB ERD | [BE/docs/2026-03-20_DB_ERD.md](BE/docs/2026-03-20_DB_ERD.md) |
+| 주요 변경사항 | [docs/2026-03-24_주요_변경사항.md](docs/2026-03-24_주요_변경사항.md) |
+
+### Collaboration
+
+| 문서 | 경로 |
+|------|------|
+| 브랜치 전략 | [docs/2026-03-03_깃_브랜치_전략.md](docs/2026-03-03_깃_브랜치_전략.md) |
+| 커밋 메시지 컨벤션 | [docs/2026-03-03_커밋메시지_컨벤션.md](docs/2026-03-03_커밋메시지_컨벤션.md) |
+| Jira 컨벤션 | [docs/2026-03-09_지라_컨벤션.md](docs/2026-03-09_지라_컨벤션.md) |
+
+---
+
+## | 실행 및 상세 안내
+
+| 구분 | 안내 | 경로 |
+|------|------|------|
+| Frontend | 앱 실행 및 빌드 가이드 | [FE/README.md](FE/README.md) |
+| Backend | 백엔드 실행 및 환경 변수 가이드 | [BE/README.md](BE/README.md) |
+| AI | AI 파이프라인 문서 | [AI/README.md](AI/README.md) |
+| Frontend Docs | FE 운영 / 유지보수 문서 | [FE/docs/README.md](FE/docs/README.md) |
+| Infra | 배포 및 운영 설정 | [INFRA](INFRA) |
